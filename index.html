@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consejo de Amor – Tini & Morat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #010d1a; font-family: 'Jost', sans-serif; overflow: hidden; }
+
+  .bg {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(20,80,200,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 70%, rgba(10,50,160,0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, #010d1a 40%, #061428 100%);
+  }
+
+  .stars-layer {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 45%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 8%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 85% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 33% 65%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 40%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 15% 50%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 75%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 3% 35%, rgba(255,255,255,0.4) 0%, transparent 100%);
+  }
+
+  .container {
+    position: relative; z-index: 1; height: 100vh;
+    display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+  }
+
+  .card {
+    width: 100%; max-width: 480px;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(100,180,255,0.2);
+    border-radius: 24px; padding: 1.75rem 2rem 1.75rem;
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  }
+
+  .header { text-align: center; margin-bottom: 1.5rem; }
+
+  .para-ti {
+    font-size: 11px; letter-spacing: 3px;
+    color: rgba(100,180,255,0.55); text-transform: uppercase;
+    font-weight: 300; margin-bottom: 0.6rem;
+  }
+
+  .title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 500;
+    color: #e0f0ff; line-height: 1.1; margin-bottom: 0.3rem;
+  }
+
+  .artists {
+    font-size: 12px; letter-spacing: 2.5px;
+    color: rgba(100,180,255,0.5); text-transform: uppercase; font-weight: 300;
+  }
+
+  .sep { display: flex; align-items: center; gap: 12px; margin: 1.25rem 0; }
+  .sep-line { flex: 1; height: 0.5px; background: rgba(100,180,255,0.15); }
+  .sep-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(100,180,255,0.35); }
+
+  .lyrics {
+    height: 210px; overflow-y: auto; scroll-behavior: smooth;
+    padding: 0 0.25rem; margin-bottom: 1.75rem;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  }
+  .lyrics::-webkit-scrollbar { display: none; }
+  .lyric-spacer { height: 70px; }
+
+  .lyric-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px; color: rgba(220,235,255,0.22);
+    text-align: center; line-height: 2.1; padding: 1px 0;
+    transition: color 0.5s ease, font-size 0.4s ease, font-style 0.3s;
+  }
+  .lyric-line.active { color: #e0f0ff; font-size: 20px; font-style: italic; }
+  .lyric-line.near { color: rgba(220,235,255,0.52); font-size: 18px; }
+
+  .progress-wrap {
+    position: relative; height: 3px;
+    background: rgba(100,180,255,0.15); border-radius: 3px;
+    cursor: pointer; margin-bottom: 0.5rem;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    border-radius: 3px; width: 0%; pointer-events: none;
+    transition: width 0.3s linear;
+  }
+
+  .time-row {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: rgba(100,180,255,0.4);
+    letter-spacing: 0.5px; margin-bottom: 1.25rem; font-weight: 300;
+  }
+
+  .controls {
+    display: flex; align-items: center;
+    justify-content: center; gap: 1.75rem; margin-bottom: 1.25rem;
+  }
+
+  .btn-icon {
+    background: none; border: none; cursor: pointer;
+    color: rgba(100,180,255,0.5); padding: 8px; line-height: 1;
+    transition: color 0.2s; display: flex; align-items: center;
+  }
+  .btn-icon:hover { color: rgba(220,240,255,0.9); }
+
+  .btn-play {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(30,100,220,0.2);
+    border: 0.5px solid rgba(100,180,255,0.4);
+    cursor: pointer; color: #d0e8ff;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-play:hover { background: rgba(30,100,220,0.35); }
+  .btn-play:active { transform: scale(0.95); }
+
+  .vol-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    width: 90px; height: 3px;
+    background: rgba(100,180,255,0.2); border-radius: 3px;
+    outline: none; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 12px; height: 12px;
+    border-radius: 50%; background: rgba(100,180,255,0.8); cursor: pointer;
+  }
+
+  .file-notice {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(20,100,220,0.12);
+    border-top: 0.5px solid rgba(100,180,255,0.2);
+    padding: 0.75rem 1rem; text-align: center;
+    font-size: 12px; color: rgba(100,180,255,0.7);
+    z-index: 10; letter-spacing: 0.3px; font-weight: 300;
+  }
+  .file-label {
+    display: inline-block; margin-top: 0.4rem;
+    background: rgba(100,180,255,0.15);
+    border: 0.5px solid rgba(100,180,255,0.3);
+    padding: 4px 14px; border-radius: 20px; cursor: pointer;
+    font-size: 12px; color: rgba(180,220,255,0.9); transition: background 0.2s;
+  }
+  .file-label:hover { background: rgba(100,180,255,0.25); }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="stars-layer"></div>
+
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <div class="para-ti"> foiu </div>
+      <div class="title">Migajeros</div>
+      <div class="artists">Tini &amp; Morat</div>
+    </div>
+
+    <div class="sep">
+      <div class="sep-line"></div>
+      <div class="sep-dot"></div>
+      <div class="sep-line"></div>
+    </div>
+
+    <div class="lyrics" id="lyrics"></div>
+
+    <div class="progress-wrap" id="prog-wrap">
+      <div class="progress-fill" id="prog-fill"></div>
+    </div>
+    <div class="time-row">
+      <span id="t-cur">0:00</span>
+      <span id="t-tot">3:26</span>
+    </div>
+
+    <div class="controls">
+      <button class="btn-icon" id="btn-back">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+      </button>
+      <button class="btn-play" id="btn-play">
+        <svg id="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <svg id="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      </button>
+      <button class="btn-icon" id="btn-fwd">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+    </div>
+
+    <div class="vol-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(100,180,255,0.4)" stroke-width="1.5" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <input type="range" id="vol" min="0" max="1" step="0.01" value="0.85">
+    </div>
+  </div>
+</div>
+
+<div class="file-notice" id="notice">
+  Coloca el MP3 en la misma carpeta con el nombre <strong>cancion.mp3</strong>
+  <br>
+  <label class="file-label" for="file-input">o seleccionar archivo aquí</label>
+  <input type="file" id="file-input" accept="audio/*" style="display:none">
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+const audio = document.getElementById('audio');
+const btnPlay = document.getElementById('btn-play');
+const iconPlay = document.getElementById('icon-play');
+const iconPause = document.getElementById('icon-pause');
+const progFill = document.getElementById('prog-fill');
+const progWrap = document.getElementById('prog-wrap');
+const tCur = document.getElementById('t-cur');
+const tTot = document.getElementById('t-tot');
+const volSlider = document.getElementById('vol');
+const lyricsEl = document.getElementById('lyrics');
+const fileInput = document.getElementById('file-input');
+const notice = document.getElementById('notice');
+
+audio.src = 'cancion.mp3';
+audio.volume = 0.85;
+
+fileInput.addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  audio.src = URL.createObjectURL(f);
+  notice.style.display = 'none';
+  audio.load();
+});
+audio.addEventListener('canplay', () => { notice.style.display = 'none'; });
+
+// Tiempos exactos del archivo LRC oficial (en segundos)
+const lines = [
+  { t: 2.10,  text: 'Si me toca escoger entre volverte a ver' },
+  { t: 4.93,  text: 'O aceptar que te fuiste' },
+  { t: 7.60,  text: 'Yo prefiero fingir que, por ti, estoy feliz' },
+  { t: 10.77, text: 'Aunque no me escogiste' },
+  { t: 13.57, text: 'Si me toca romper todo mi corazón' },
+  { t: 16.13, text: 'Para atarte a mi vida' },
+  { t: 18.90, text: 'Ya tendré que entender que en las guerras de amor' },
+  { t: 22.00, text: 'Siempre hay balas perdidas' },
+  { t: 24.80, text: 'No me obligues a disimular' },
+  { t: 26.10, text: 'Que quizá no te vi, si te veo' },
+  { t: 30.20, text: 'Porque sabes que lo prometí' },
+  { t: 32.77, text: 'Aunque, si yo fuera tú, no me creo' },
+  { t: 35.97, text: 'Si me toca borrar cada marca' },
+  { t: 38.57, text: 'Que a ti te dejaron sus besos' },
+  { t: 41.70, text: 'Yo prefiero escribirles encima' },
+  { t: 44.00, text: 'Con los que faltan de los nuestros' },
+  { t: 46.97, text: 'Pude haber sido yo' },
+  { t: 49.17, text: 'La que tiene tu corazón guardado' },
+  { t: 52.20, text: 'Pero alguien sin piedad me lo robó' },
+  { t: 54.93, text: 'Cuando por fin pensé haberlo atrapado, fue que se escapó' },
+  { t: 58.63, text: 'Pude haber sido yo' },
+  { t: 60.80, text: 'La que a tu lado siempre se despierte' },
+  { t: 63.10, text: 'Pero el futuro nunca nos llegó' },
+  { t: 65.87, text: 'Me prometí que nunca iba a perderte y no sé qué pasó' },
+  { t: 69.87, text: 'Pude haber sido yo' },
+  { t: 73.17, text: 'Si tú tan solo me hubieras pedido un consejo de amor' },
+  { t: 78.77, text: 'Si tú tan solo me hubieras pedido un consejo de amor' },
+  { t: 86.90, text: 'Si me toca esperarte, lo haré' },
+  { t: 88.97, text: 'Y no desvaneceré con las horas' },
+  { t: 92.17, text: 'Y aunque llegue alguien más' },
+  { t: 94.00, text: 'Y no te puedo hablar, es igual que estar sola' },
+  { t: 97.73, text: 'Sé que me cuesta ver que al final' },
+  { t: 100.13, text: 'Voy a ser yo quien termine herida' },
+  { t: 104.00, text: 'Pero debo entender que en las guerras de amor' },
+  { t: 106.17, text: 'Siempre hay balas perdidas' },
+  { t: 109.77, text: 'Pude haber sido yo' },
+  { t: 111.23, text: 'La que tiene tu corazón guardado' },
+  { t: 114.17, text: 'Pero alguien sin piedad me lo robó' },
+  { t: 117.03, text: 'Cuando por fin pensé haberlo atrapado, fue que se escapó' },
+  { t: 120.80, text: 'Pude haber sido yo' },
+  { t: 122.77, text: 'La que a tu lado siempre se despierte' },
+  { t: 125.23, text: 'Pero el futuro nunca nos llegó' },
+  { t: 128.20, text: 'Me prometí que nunca iba a perderte y no sé qué pasó' },
+  { t: 131.97, text: 'Pude haber sido yo' },
+  { t: 135.27, text: 'Si tú tan solo me hubieras pedido un consejo de amor' },
+  { t: 141.23, text: 'Si tú tan solo me hubieras pedido un consejo de amor' },
+  { t: 148.77, text: 'Pude haber sido yo' },
+  { t: 150.93, text: 'Pero dejaste un loco enamorado' },
+  { t: 153.80, text: 'Buscando un beso tuyo en la estación' },
+  { t: 156.13, text: 'Y no hay peor desgracia que extrañar lo que nunca pasó' },
+  { t: 161.67, text: 'Pude haber sido yo' },
+  { t: 163.80, text: 'La que a tu lado siempre se despierte' },
+  { t: 166.50, text: 'Pero el futuro nunca nos llegó' },
+  { t: 169.20, text: 'Me prometí que nunca iba a perderte y no sé qué pasó' },
+  { t: 173.03, text: 'Pude haber sido yo' },
+  { t: 176.27, text: 'Si tú tan solo me hubieras pedido un consejo de amor' },
+  { t: 182.03, text: 'Si tú tan solo me hubieras pedido un consejo de amor' },
+  { t: 188.03, text: 'Si tú tan solo me hubieras pedido' },
+  { t: 190.03, text: 'Un consejo de amor' },
+];
+
+const spacer1 = document.createElement('div');
+spacer1.className = 'lyric-spacer';
+lyricsEl.appendChild(spacer1);
+
+lines.forEach((l, i) => {
+  const div = document.createElement('div');
+  div.className = 'lyric-line';
+  div.textContent = l.text;
+  div.dataset.i = i;
+  lyricsEl.appendChild(div);
+});
+
+const spacer2 = document.createElement('div');
+spacer2.className = 'lyric-spacer';
+lyricsEl.appendChild(spacer2);
+
+const lineEls = lyricsEl.querySelectorAll('.lyric-line');
+let lastActive = -1;
+
+function fmt(s) {
+  const m = Math.floor(s / 60);
+  const ss = Math.floor(s % 60);
+  return m + ':' + (ss < 10 ? '0' : '') + ss;
+}
+
+function updateLyrics(ct) {
+  let active = -1;
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (ct >= lines[i].t) { active = i; break; }
+  }
+  if (active === lastActive) return;
+  lastActive = active;
+  lineEls.forEach((el, i) => {
+    el.classList.remove('active', 'near');
+    if (i === active) el.classList.add('active');
+    else if (i === active - 1 || i === active + 1) el.classList.add('near');
+  });
+  if (active >= 0) lineEls[active].scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+audio.addEventListener('timeupdate', () => {
+  const ct = audio.currentTime;
+  const dur = audio.duration || 206;
+  progFill.style.width = (ct / dur * 100) + '%';
+  tCur.textContent = fmt(ct);
+  updateLyrics(ct);
+});
+
+audio.addEventListener('loadedmetadata', () => {
+  tTot.textContent = fmt(audio.duration);
+});
+
+audio.addEventListener('ended', () => {
+  iconPlay.style.display = ''; iconPause.style.display = 'none';
+});
+
+btnPlay.addEventListener('click', () => {
+  if (audio.paused) {
+    audio.play().catch(() => {});
+    iconPlay.style.display = 'none'; iconPause.style.display = '';
+  } else {
+    audio.pause();
+    iconPlay.style.display = ''; iconPause.style.display = 'none';
+  }
+});
+
+progWrap.addEventListener('click', e => {
+  const r = progWrap.getBoundingClientRect();
+  audio.currentTime = ((e.clientX - r.left) / r.width) * (audio.duration || 206);
+});
+
+document.getElementById('btn-back').addEventListener('click', () => {
+  audio.currentTime = Math.max(0, audio.currentTime - 10);
+});
+document.getElementById('btn-fwd').addEventListener('click', () => {
+  audio.currentTime = Math.min(audio.duration || 206, audio.currentTime + 10);
+});
+volSlider.addEventListener('input', () => { audio.volume = parseFloat(volSlider.value); });
+</script>
+</body>
+</html>
